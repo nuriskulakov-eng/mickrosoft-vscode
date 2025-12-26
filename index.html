@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Космический интеллект</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Главная страница -->
+    <div id="mainScreen" class="screen active">
+        <div class="space-background">
+            <div class="stars"></div>
+            <div class="nebula"></div>
+            <div class="main-content">
+                <h1 class="main-title"> MAKENOV # KUBATBEKOV # ANARBEKOV </h1>
+                <h2 class="subtitle-main"> РАБОТАЙ МОЗГАМИ </h2>
+                <button class="btn-start-main" id="startMainBtn">НАЧАТЬ ИГРУ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран выбора команд -->
+    <div id="teamSelection" class="screen">
+        <div class="space-background">
+            <div class="stars"></div>
+            <div class="nebula"></div>
+            <h1 class="title">🚀 ВЫБОР КОМАНД</h1>
+            <div class="teams-container">
+                <div class="team-card" data-team="1">
+                    <div class="cosmic-warrior blue-warrior">
+                        <div class="warrior-body">
+                            <div class="warrior-head"></div>
+                            <div class="warrior-torso"></div>
+                            <div class="warrior-legs"></div>
+                            <div class="cosmic-sword sword-left">
+                                <div class="sword-blade"></div>
+                                <div class="sword-hilt"></div>
+                                <div class="sword-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-input-container">
+                        <input type="text" placeholder="Название команды" id="team1Name" class="team-input">
+                        <div class="team-label blue-label">СИНЯЯ КОМАНДА</div>
+                    </div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team-card" data-team="2">
+                    <div class="cosmic-warrior red-warrior">
+                        <div class="warrior-body">
+                            <div class="warrior-head"></div>
+                            <div class="warrior-torso"></div>
+                            <div class="warrior-legs"></div>
+                            <div class="cosmic-sword sword-right">
+                                <div class="sword-blade"></div>
+                                <div class="sword-hilt"></div>
+                                <div class="sword-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-input-container">
+                        <input type="text" placeholder="Название команды" id="team2Name" class="team-input">
+                        <div class="team-label red-label">КРАСНАЯ КОМАНДА</div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-start" id="startBtn">🚀 НАЧАТЬ БИТВУ</button>
+        </div>
+    </div>
+
+    <!-- Экран выбора предмета -->
+    <div id="subjectSelection" class="screen">
+        <div class="space-background">
+            <div class="stars"></div>
+            <div class="nebula"></div>
+            <h2 class="subtitle">Выберите предмет</h2>
+            <div class="subjects-grid">
+                <div class="subject-card" data-subject="chemistry">🧪 ХИМИЯ</div>
+                <div class="subject-card" data-subject="physics">⚡ ФИЗИКА</div>
+                <div class="subject-card" data-subject="history">📜 ИСТОРИЯ</div>
+                <div class="subject-card" data-subject="russian">🇷🇺 РУССКИЙ ЯЗЫК</div>
+                <div class="subject-card" data-subject="kyrgyz">🇰🇬 КЫРГЫЗ ТИЛИ</div>
+                <div class="subject-card" data-subject="biology">🧬 БИОЛОГИЯ</div>
+                <div class="subject-card" data-subject="it">💻 IT ENGLISH</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран выбора сложности -->
+    <div id="difficultySelection" class="screen">
+        <div class="space-background">
+            <div class="stars"></div>
+            <div class="nebula"></div>
+            <h2 class="subtitle">Выберите сложность</h2>
+            <div class="difficulty-container">
+                <div class="difficulty-card" data-difficulty="easy">
+                    <h3>⭐ ЛЁГКИЕ</h3>
+                    <p>10 вопросов</p>
+                </div>
+                <div class="difficulty-card" data-difficulty="hard">
+                    <h3>💫 СЛОЖНЫЕ</h3>
+                    <p>10 вопросов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="gameScreen" class="screen">
+        <div class="space-background">
+            <div class="stars"></div>
+            <div class="nebula"></div>
+            <div class="planets">
+                <div class="planet planet-1"></div>
+                <div class="planet planet-2"></div>
+                <div class="planet planet-3"></div>
+            </div>
+            <div class="asteroids">
+                <div class="asteroid asteroid-1"></div>
+                <div class="asteroid asteroid-2"></div>
+                <div class="asteroid asteroid-3"></div>
+                <div class="asteroid asteroid-4"></div>
+            </div>
+            <div class="game-header">
+                <div class="team-score blue">
+                    <div class="team-name" id="team1Display">Синяя команда</div>
+                    <div class="score">Очки: <span id="score1">0</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill blue-progress" id="progress1" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="team-score red">
+                    <div class="team-name" id="team2Display">Красная команда</div>
+                    <div class="score">Очки: <span id="score2">0</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill red-progress" id="progress2" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Таблица лидеров -->
+            <div class="leaderboard">
+                <div class="leaderboard-header">📊 ТАБЛИЦА ЛИДЕРОВ</div>
+                <div class="leaderboard-content">
+                    <div class="leaderboard-item">
+                        <span class="leaderboard-team" id="leaderTeam1">Синяя команда</span>
+                        <span class="leaderboard-score" id="leaderScore1">0</span>
+                    </div>
+                    <div class="leaderboard-item">
+                        <span class="leaderboard-team" id="leaderTeam2">Красная команда</span>
+                        <span class="leaderboard-score" id="leaderScore2">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вопросы сверху -->
+            <div class="questions-container">
+                <div class="question-box blue-question">
+                    <div class="question-label">Синяя команда</div>
+                    <div class="question-text" id="questionText1"></div>
+                </div>
+                <div class="question-box red-question">
+                    <div class="question-label">Красная команда</div>
+                    <div class="question-text" id="questionText2"></div>
+                </div>
+            </div>
+
+            <!-- Танки на поле боя -->
+            <div class="battlefield">
+                <div class="tank blue-tank" id="tank1">
+                    <div class="tank-body">
+                        <div class="detail-1"></div>
+                        <div class="detail-2"></div>
+                        <div class="tank-turret">
+                            <div class="antenna"></div>
+                            <div class="tank-cannon"></div>
+                        </div>
+                        <div class="tank-tracks">
+                            <div class="track left-track"></div>
+                            <div class="track right-track"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tank red-tank" id="tank2">
+                    <div class="tank-body">
+                        <div class="detail-1"></div>
+                        <div class="detail-2"></div>
+                        <div class="tank-turret">
+                            <div class="antenna"></div>
+                            <div class="tank-cannon"></div>
+                        </div>
+                        <div class="tank-tracks">
+                            <div class="track left-track"></div>
+                            <div class="track right-track"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Дополнительные танки для более эпичной 4D-битвы -->
+                <div class="tank blue-tank extra-tank" id="tank1b">
+                    <div class="tank-body">
+                        <div class="detail-1"></div>
+                        <div class="detail-2"></div>
+                        <div class="tank-turret">
+                            <div class="antenna"></div>
+                            <div class="tank-cannon"></div>
+                        </div>
+                        <div class="tank-tracks">
+                            <div class="track left-track"></div>
+                            <div class="track right-track"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tank red-tank extra-tank" id="tank2b">
+                    <div class="tank-body">
+                        <div class="detail-1"></div>
+                        <div class="detail-2"></div>
+                        <div class="tank-turret">
+                            <div class="antenna"></div>
+                            <div class="tank-cannon"></div>
+                        </div>
+                        <div class="tank-tracks">
+                            <div class="track left-track"></div>
+                            <div class="track right-track"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Обратная связь -->
+            <div class="feedback-container" id="feedbackContainer" style="display: none;">
+                <div class="feedback-box">
+                    <div class="feedback-title" id="feedbackTitle"></div>
+                    <div class="feedback-text" id="feedbackText"></div>
+                    <button class="feedback-close" id="feedbackClose">✕</button>
+                </div>
+            </div>
+
+            <!-- Ответы под вопросами -->
+            <div class="answers-container">
+                <div class="answers-team blue">
+                    <div class="answer-option" data-team="1" data-answer="A">
+                        <span class="answer-label">A</span>
+                        <span class="answer-text" id="answer1A"></span>
+                    </div>
+                    <div class="answer-option" data-team="1" data-answer="B">
+                        <span class="answer-label">B</span>
+                        <span class="answer-text" id="answer1B"></span>
+                    </div>
+                    <div class="answer-option" data-team="1" data-answer="C">
+                        <span class="answer-label">C</span>
+                        <span class="answer-text" id="answer1C"></span>
+                    </div>
+                    <div class="answer-option" data-team="1" data-answer="D">
+                        <span class="answer-label">D</span>
+                        <span class="answer-text" id="answer1D"></span>
+                    </div>
+                </div>
+                <div class="answers-team red">
+                    <div class="answer-option" data-team="2" data-answer="A">
+                        <span class="answer-label">A</span>
+                        <span class="answer-text" id="answer2A"></span>
+                    </div>
+                    <div class="answer-option" data-team="2" data-answer="B">
+                        <span class="answer-label">B</span>
+                        <span class="answer-text" id="answer2B"></span>
+                    </div>
+                    <div class="answer-option" data-team="2" data-answer="C">
+                        <span class="answer-label">C</span>
+                        <span class="answer-text" id="answer2C"></span>
+                    </div>
+                    <div class="answer-option" data-team="2" data-answer="D">
+                        <span class="answer-label">D</span>
+                        <span class="answer-text" id="answer2D"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран победы -->
+    <div id="victoryScreen" class="screen">
+        <div class="space-background">
+            <div class="stars"></div>
+            <div class="nebula"></div>
+            <div class="victory-content">
+                <div class="victory-warrior" id="victoryWarrior">
+                    <div class="warrior-body">
+                        <div class="warrior-head"></div>
+                        <div class="warrior-torso"></div>
+                        <div class="warrior-legs"></div>
+                    </div>
+                </div>
+                <h1 class="victory-title">🏆 ПОБЕДА!</h1>
+                <div class="winner-name" id="winnerName"></div>
+                <div class="final-scores">
+                    <div class="final-score">
+                        <span id="finalTeam1"></span>: <span id="finalScore1"></span> очков
+                    </div>
+                    <div class="final-score">
+                        <span id="finalTeam2"></span>: <span id="finalScore2"></span> очков
+                    </div>
+                </div>
+
+                <!-- История сражений -->
+                <div class="battle-history">
+                    <div class="history-header">⚔️ ИСТОРИЯ СРАЖЕНИЙ</div>
+                    <div class="history-content" id="historyContent"></div>
+                </div>
+
+                <button class="btn-restart" id="restartBtn">🚀 НОВАЯ БИТВА</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    git remote add origin https://github.com/nuriskulakov-eng/mickrosoft-vscode.git
+git branch -M main
+git push -u origin main
+</body>
+</html>
